@@ -39,7 +39,7 @@
   <PropertyGroup>
     <TargetName>dinput8</TargetName>
     <!-- The relay server the hook uses unless OpenFESLHook.ini names another; a build may pass its own. -->
-    <OpenFESLHookServerUrl Condition="'$(OpenFESLHookServerUrl)' == ''">wss://fesl.grzyb.app</OpenFESLHookServerUrl>
+    <OpenFESLHookServerUrl Condition="'$(OpenFESLHookServerUrl)' == ''">wss://bc2.louisrousseaux.fr</OpenFESLHookServerUrl>
   </PropertyGroup>
   <ItemDefinitionGroup>
     <ClCompile>

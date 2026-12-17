@@ -1,0 +1,47 @@
+name: Compilation de dinput8.dll
+
+# Compilation sur un runner Windows de GitHub, sans action tierce autre que celles de GitHub et de
+# Microsoft, sans signature distante. L'adresse du serveur est gravée dans la DLL.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 150
+    env:
+      SERVER_URL: wss://bc2.louisrousseaux.fr
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: microsoft/setup-msbuild@v3
+
+      - name: Intégrer vcpkg
+        run: vcpkg integrate install
+
+      - name: Compiler (x86 Release)
+        run: msbuild OpenFESLHook.slnx -property:Configuration=Release -property:Platform=x86 -property:OpenFESLHookServerUrl=$env:SERVER_URL
+
+      - name: Tests unitaires
+        run: '& "Release/OpenFESLHook.Tests.exe"'
+
+      - name: Empreinte
+        shell: pwsh
+        run: |
+          Get-FileHash Release/dinput8.dll -Algorithm SHA256 | Format-List
+          (Get-FileHash Release/dinput8.dll -Algorithm SHA256).Hash.ToLower() + "  dinput8.dll" | Out-File -Encoding ascii Release/dinput8.dll.sha256
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dinput8
+          path: |
+            Release/dinput8.dll
+            Release/dinput8.dll.sha256
+            THIRD-PARTY-NOTICES.md
+            LICENSE.md
+          if-no-files-found: error
