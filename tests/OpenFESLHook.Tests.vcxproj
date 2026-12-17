@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>18.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{5c453fd3-f2ff-410c-8fc2-7daa67355821}</ProjectGuid>
+    <RootNamespace>OpenFESLHookTests</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="..\OpenFESLHook.props" />
+  </ImportGroup>
+  <ItemDefinitionGroup>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <AdditionalDependencies>winhttp.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="browser_attributes_tests.cpp" />
+    <ClCompile Include="..\src\platform\browser_attributes.cpp" />
+    <ClCompile Include="config_tests.cpp" />
+    <ClCompile Include="dedicated_server_tests.cpp" />
+    <ClCompile Include="discord_tests.cpp" />
+    <ClCompile Include="..\src\platform\discord_pipe.cpp" />
+    <ClCompile Include="frame_tests.cpp" />
+    <ClCompile Include="game_tls_tests.cpp" />
+    <ClCompile Include="host_redirect_tests.cpp" />
+    <ClCompile Include="..\src\platform\detour.cpp" />
+    <ClCompile Include="..\src\platform\host_redirect.cpp" />
+    <ClCompile Include="http_tests.cpp" />
+    <ClCompile Include="image_search_tests.cpp" />
+    <ClCompile Include="..\src\platform\image_search.cpp" />
+    <ClCompile Include="..\src\platform\engine_search.cpp" />
+    <ClCompile Include="..\src\platform\net_server_points.cpp" />
+    <ClCompile Include="..\src\platform\player_entry_points.cpp" />
+    <ClCompile Include="..\src\platform\server_manager_points.cpp" />
+    <ClCompile Include="..\src\platform\server_patch_points.cpp" />
+    <ClCompile Include="ipv4_preference_tests.cpp" />
+    <ClCompile Include="launch_link_tests.cpp" />
+    <ClCompile Include="launcher_command_line_tests.cpp" />
+    <ClCompile Include="..\src\launcher\command_line.cpp" />
+    <ClCompile Include="launcher_session_tests.cpp" />
+    <ClCompile Include="..\src\launcher\session.cpp" />
+    <ClCompile Include="local_services_tests.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="masking_tests.cpp" />
+    <ClCompile Include="packet_tests.cpp" />
+    <ClCompile Include="proxy_tests.cpp" />
+    <ClCompile Include="server_address_tests.cpp" />
+    <ClCompile Include="server_identity_tests.cpp" />
+    <ClCompile Include="..\src\platform\server_identity.cpp" />
+    <ClCompile Include="service_tests.cpp" />
+    <ClCompile Include="session_tests.cpp" />
+    <ClCompile Include="translation_tests.cpp" />
+    <ClCompile Include="web_page_tests.cpp" />
+    <ClCompile Include="support.cpp" />
+    <ClCompile Include="winhttp_forwarder_tests.cpp" />
+    <ClCompile Include="..\src\platform\text.cpp" />
+    <ClCompile Include="..\src\platform\translation.cpp" />
+    <ClCompile Include="..\src\platform\winhttp.cpp" />
+    <ClCompile Include="..\src\platform\winhttp_forwarder.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="support.hpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\OpenFESLHook.Core.vcxproj">
+      <Project>{4ba7af15-92e5-4652-bf32-464fcc0935be}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Import Project="..\src\locale\catalogues.targets" />
+</Project>

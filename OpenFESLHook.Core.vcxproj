@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>18.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{4ba7af15-92e5-4652-bf32-464fcc0935be}</ProjectGuid>
+    <RootNamespace>OpenFESLHookCore</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="OpenFESLHook.props" />
+  </ImportGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.hpp</PrecompiledHeaderFile>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="src\config\settings.hpp" />
+    <ClInclude Include="src\config\values.hpp" />
+    <ClInclude Include="src\discord\ipc.hpp" />
+    <ClInclude Include="src\discord\rich_presence.hpp" />
+    <ClInclude Include="src\fesl\packet.hpp" />
+    <ClInclude Include="src\http\destination.hpp" />
+    <ClInclude Include="src\http\forwarder.hpp" />
+    <ClInclude Include="src\http\masking.hpp" />
+    <ClInclude Include="src\http\web_page.hpp" />
+    <ClInclude Include="src\i18n\translation.hpp" />
+    <ClInclude Include="src\launcher\launch_link.hpp" />
+    <ClInclude Include="src\logging\log.hpp" />
+    <ClInclude Include="src\net\datagram_relay.hpp" />
+    <ClInclude Include="src\net\direct_route.hpp" />
+    <ClInclude Include="src\net\http_connection.hpp" />
+    <ClInclude Include="src\net\listener.hpp" />
+    <ClInclude Include="src\net\local_services.hpp" />
+    <ClInclude Include="src\net\service.hpp" />
+    <ClInclude Include="src\net\stream_connection.hpp" />
+    <ClInclude Include="src\pch.hpp" />
+    <ClInclude Include="src\relay\frame.hpp" />
+    <ClInclude Include="src\relay\ipv4_preference.hpp" />
+    <ClInclude Include="src\relay\presence.hpp" />
+    <ClInclude Include="src\relay\route.hpp" />
+    <ClInclude Include="src\relay\server_address.hpp" />
+    <ClInclude Include="src\relay\session.hpp" />
+    <ClInclude Include="src\relay\upstream.hpp" />
+    <ClInclude Include="src\tls\client_tls.hpp" />
+    <ClInclude Include="src\tls\game_tls.hpp" />
+    <ClInclude Include="src\tls\openssl_error.hpp" />
+    <ClInclude Include="src\tls\proxy_tls.hpp" />
+    <ClInclude Include="src\util\text.hpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\config\settings.cpp" />
+    <ClCompile Include="src\config\values.cpp" />
+    <ClCompile Include="src\discord\ipc.cpp" />
+    <ClCompile Include="src\discord\rich_presence.cpp" />
+    <ClCompile Include="src\fesl\packet.cpp" />
+    <ClCompile Include="src\http\destination.cpp" />
+    <ClCompile Include="src\http\masking.cpp" />
+    <ClCompile Include="src\http\web_page.cpp" />
+    <ClCompile Include="src\i18n\translation.cpp" />
+    <ClCompile Include="src\launcher\launch_link.cpp" />
+    <ClCompile Include="src\logging\log.cpp" />
+    <ClCompile Include="src\net\datagram_relay.cpp" />
+    <ClCompile Include="src\net\direct_route.cpp" />
+    <ClCompile Include="src\net\http_connection.cpp" />
+    <ClCompile Include="src\net\listener.cpp" />
+    <ClCompile Include="src\net\local_services.cpp" />
+    <ClCompile Include="src\net\service.cpp" />
+    <ClCompile Include="src\net\stream_connection.cpp" />
+    <ClCompile Include="src\pch.cpp">
+      <PrecompiledHeader>Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="src\relay\frame.cpp" />
+    <ClCompile Include="src\relay\ipv4_preference.cpp" />
+    <ClCompile Include="src\relay\route.cpp" />
+    <ClCompile Include="src\relay\server_address.cpp" />
+    <ClCompile Include="src\relay\session.cpp" />
+    <ClCompile Include="src\tls\client_tls.cpp" />
+    <ClCompile Include="src\tls\game_tls.cpp" />
+    <ClCompile Include="src\tls\openssl_error.cpp" />
+    <ClCompile Include="src\tls\proxy_tls.cpp" />
+    <ClCompile Include="src\util\text.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

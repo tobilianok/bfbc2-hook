@@ -1,0 +1,39 @@
+{
+  "license": "LGPL-3.0-or-later",
+  "dependencies": [
+    "boost-algorithm",
+    "boost-asio",
+    "boost-beast",
+    "boost-endian",
+    "boost-json",
+    "boost-locale",
+    "boost-log",
+    "boost-property-tree",
+    "boost-url",
+    {
+      "$comment": "Only its msgfmt runs, compiling the translation catalogues during the build; none of it ships.",
+      "name": "gettext",
+      "host": true,
+      "features": [
+        "tools"
+      ]
+    },
+    "gtest",
+    "minhook",
+    {
+      "name": "openssl",
+      "features": [
+        "ssl3",
+        "weak-ssl-ciphers"
+      ]
+    }
+  ],
+  "overrides": [
+    {
+      "$comment": "OpenSSL 4 removed SSLv3, the only protocol the game's TLS client speaks.",
+      "name": "openssl",
+      "version": "3.6.5",
+      "port-version": 2
+    }
+  ]
+}

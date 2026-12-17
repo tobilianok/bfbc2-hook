@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>18.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{66fa5673-1364-4d2b-9278-2c3e2d0a793f}</ProjectGuid>
+    <RootNamespace>OpenFESLHook</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="OpenFESLHook.props" />
+  </ImportGroup>
+  <PropertyGroup>
+    <TargetName>dinput8</TargetName>
+    <!-- The relay server the hook uses unless OpenFESLHook.ini names another; a build may pass its own. -->
+    <OpenFESLHookServerUrl Condition="'$(OpenFESLHookServerUrl)' == ''">wss://fesl.grzyb.app</OpenFESLHookServerUrl>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.hpp</PrecompiledHeaderFile>
+      <PreprocessorDefinitions>_USRDLL;OPENFESLHOOK_SERVER_URL="$(OpenFESLHookServerUrl)";%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableUAC>false</EnableUAC>
+      <ModuleDefinitionFile>src\exports.def</ModuleDefinitionFile>
+      <AdditionalDependencies>winhttp.lib;comctl32.lib;dwmapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="src\app\log_output.hpp" />
+    <ClInclude Include="src\app\open_fesl_hook.hpp" />
+    <ClInclude Include="src\app\settings.hpp" />
+    <ClInclude Include="src\launcher\command_line.hpp" />
+    <ClInclude Include="src\launcher\credentials.hpp" />
+    <ClInclude Include="src\launcher\dialog.hpp" />
+    <ClInclude Include="src\launcher\launcher.hpp" />
+    <ClInclude Include="src\launcher\session.hpp" />
+    <ClInclude Include="src\launcher\website_links.hpp" />
+    <ClInclude Include="src\platform\browser_attributes.hpp" />
+    <ClInclude Include="src\platform\dedicated_server.hpp" />
+    <ClInclude Include="src\platform\detour.hpp" />
+    <ClInclude Include="src\platform\discord_pipe.hpp" />
+    <ClInclude Include="src\platform\host_redirect.hpp" />
+    <ClInclude Include="src\platform\engine_search.hpp" />
+    <ClInclude Include="src\platform\game_objects.hpp" />
+    <ClInclude Include="src\platform\image_search.hpp" />
+    <ClInclude Include="src\platform\ipv4_look_ups.hpp" />
+    <ClInclude Include="src\platform\module_path.hpp" />
+    <ClInclude Include="src\platform\net_server.hpp" />
+    <ClInclude Include="src\platform\net_server_points.hpp" />
+    <ClInclude Include="src\platform\player_entry.hpp" />
+    <ClInclude Include="src\platform\player_entry_points.hpp" />
+    <ClInclude Include="src\platform\server_identity.hpp" />
+    <ClInclude Include="src\platform\server_manager.hpp" />
+    <ClInclude Include="src\platform\server_manager_points.hpp" />
+    <ClInclude Include="src\platform\server_patch_points.hpp" />
+    <ClInclude Include="src\platform\shell_redirect.hpp" />
+    <ClInclude Include="src\platform\text.hpp" />
+    <ClInclude Include="src\platform\translation.hpp" />
+    <ClInclude Include="src\platform\winhttp.hpp" />
+    <ClInclude Include="src\platform\winhttp_forwarder.hpp" />
+    <ClInclude Include="src\platform\winhttp_link.hpp" />
+    <ClInclude Include="src\platform\winhttp_redirect.hpp" />
+    <ClInclude Include="src\resource.h" />
+    <ClInclude Include="src\version.hpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\app\log_output.cpp" />
+    <ClCompile Include="src\app\open_fesl_hook.cpp" />
+    <ClCompile Include="src\app\settings.cpp" />
+    <ClCompile Include="src\direct_input.cpp" />
+    <ClCompile Include="src\dllmain.cpp" />
+    <ClCompile Include="src\launcher\command_line.cpp" />
+    <ClCompile Include="src\launcher\credentials.cpp" />
+    <ClCompile Include="src\launcher\dialog.cpp" />
+    <ClCompile Include="src\launcher\launcher.cpp" />
+    <ClCompile Include="src\launcher\session.cpp" />
+    <ClCompile Include="src\launcher\website_links.cpp" />
+    <ClCompile Include="src\pch.cpp">
+      <PrecompiledHeader>Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="src\platform\browser_attributes.cpp" />
+    <ClCompile Include="src\platform\dedicated_server.cpp" />
+    <ClCompile Include="src\platform\detour.cpp" />
+    <ClCompile Include="src\platform\discord_pipe.cpp" />
+    <ClCompile Include="src\platform\host_redirect.cpp" />
+    <ClCompile Include="src\platform\engine_search.cpp" />
+    <ClCompile Include="src\platform\game_objects.cpp" />
+    <ClCompile Include="src\platform\image_search.cpp" />
+    <ClCompile Include="src\platform\ipv4_look_ups.cpp" />
+    <ClCompile Include="src\platform\module_path.cpp" />
+    <ClCompile Include="src\platform\net_server.cpp" />
+    <ClCompile Include="src\platform\net_server_points.cpp" />
+    <ClCompile Include="src\platform\player_entry.cpp" />
+    <ClCompile Include="src\platform\player_entry_points.cpp" />
+    <ClCompile Include="src\platform\server_identity.cpp" />
+    <ClCompile Include="src\platform\server_manager.cpp" />
+    <ClCompile Include="src\platform\server_manager_points.cpp" />
+    <ClCompile Include="src\platform\server_patch_points.cpp" />
+    <ClCompile Include="src\platform\shell_redirect.cpp" />
+    <ClCompile Include="src\platform\text.cpp" />
+    <ClCompile Include="src\platform\translation.cpp" />
+    <ClCompile Include="src\platform\winhttp.cpp" />
+    <ClCompile Include="src\platform\winhttp_forwarder.cpp" />
+    <ClCompile Include="src\platform\winhttp_link.cpp" />
+    <ClCompile Include="src\platform\winhttp_redirect.cpp" />
+    <ClCompile Include="src\winsock_startup.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="src\exports.def" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="src\OpenFESLHook.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="OpenFESLHook.Core.vcxproj">
+      <Project>{4ba7af15-92e5-4652-bf32-464fcc0935be}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Import Project="src\locale\catalogues.targets" />
+  <Target Name="CheckServerUrl" BeforeTargets="ClCompile">
+    <Error Condition="!$(OpenFESLHookServerUrl.StartsWith('ws://')) And !$(OpenFESLHookServerUrl.StartsWith('wss://'))" Text="OpenFESLHookServerUrl must be a ws:// or wss:// address, not $(OpenFESLHookServerUrl)" />
+  </Target>
+</Project>
