@@ -2,8 +2,8 @@
 
 EA a fermé les serveurs de Battlefield: Bad Company 2 en décembre 2023. Ce dépôt contient la DLL (`dinput8.dll`) qui
 permet à une copie **achetée** du jeu (Steam, EA app, Origin) de se connecter à mon serveur privé,
-`bc2.louisrousseaux.fr`, au lieu des serveurs d'EA disparus. L'article qui raconte tout est sur
-[louisrousseaux.fr](https://www.louisrousseaux.fr/blog).
+`bc2.louisrousseaux.fr`, au lieu des serveurs d'EA disparus. Toute l'histoire, et comment rejoindre le serveur :
+**[Bad Company 2 : j'ai rallumé les serveurs, et vous êtes invités](https://www.louisrousseaux.fr/blog/bad-company-2-serveur-prive)**.
 
 C'est une copie d'[OpenFESLHook](https://github.com/GrzybDev/OpenFESLHook) de Marek Grzyb (GrzybDev), sous licence
 LGPL-3.0-or-later, avec trois changements seulement.
