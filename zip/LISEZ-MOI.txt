@@ -1,0 +1,67 @@
+BATTLEFIELD: BAD COMPANY 2 - REJOINDRE LE SERVEUR PRIVÉ « CHEZ TOBILIANOK »
+==========================================================================
+
+Ce zip contient dinput8.dll : elle permet à votre copie du jeu de se connecter à mon serveur privé
+(bc2.louisrousseaux.fr) au lieu des serveurs d'EA, fermés depuis décembre 2023.
+
+Code source et explications : https://github.com/tobilianok/bfbc2-hook
+(copie d'OpenFESLHook de GrzybDev, licence LGPL-3.0 : voir LICENSE.md)
+
+
+AVANT DE COMMENCER
+------------------
+- Il faut posséder le jeu (Steam, EA app ou Origin), installé et à jour.
+- Le serveur est privé : écrivez-moi d'abord (https://www.louisrousseaux.fr/contact) pour que je valide
+  votre compte.
+- Facultatif : vérifiez que la DLL est bien celle que j'ai compilée. Son empreinte SHA-256 est dans
+  SHA256SUMS.txt (Windows PowerShell : Get-FileHash dinput8.dll ; Linux : sha256sum dinput8.dll).
+
+
+1. INSTALLER LA DLL
+-------------------
+Windows (Steam) :
+  - Dans Steam, clic droit sur Battlefield: Bad Company 2 > Gérer > Parcourir les fichiers locaux.
+  - Copiez dinput8.dll dans ce dossier, à côté de BFBC2Game.exe.
+
+Windows (EA app / Origin) :
+  - Copiez dinput8.dll dans le dossier d'installation du jeu, à côté de BFBC2Game.exe.
+
+Linux et Steam Deck (Proton) :
+  - Copiez dinput8.dll à côté de BFBC2Game.exe, comme ci-dessus.
+  - Dans Steam : clic droit sur le jeu > Propriétés > Général > Options de lancement, et collez :
+        WINEDLLOVERRIDES="dinput8=n,b" %command%
+    (sans cette ligne, Proton ignore la DLL).
+
+
+2. CRÉER SON COMPTE
+-------------------
+  - Lancez le jeu, puis Multijoueur.
+  - Créez un compte : une adresse e-mail (aucun mail n'est envoyé), un mot de passe et votre nom de soldat.
+  - Le jeu indique que le compte attend une validation : prévenez-moi, je le valide.
+
+
+3. SE CONNECTER
+---------------
+  - Connectez-vous avec votre compte.
+  - À la demande de clé, tapez : ACTIVATE-GAME
+    (les clés CD d'EA ou de Steam ne fonctionnent plus : la base d'EA a disparu avec ses serveurs).
+  - Ensuite, avec l'option du jeu pour saisir un code (ou demandez-moi de le faire pour vous) :
+        ACTIVATE-VIP       les cartes des « map packs » (indispensable pour toutes les cartes)
+        ACTIVATE-VIETNAM   si vous possédez le DLC Vietnam
+        ACTIVATE-SPECACT   si vous possédez le DLC des kits SPECACT
+  - Relancez le jeu pour que les codes soient pris en compte.
+  - Dans la liste des serveurs : « Chez Tobilianok » (cartes de BC2) et « Chez Tobilianok - Vietnam ».
+
+
+VOS STATS D'AVANT LA FERMETURE
+------------------------------
+Le site bfbcs.rip a archivé les stats des joueurs PC jusqu'à la fermeture. Donnez-moi votre pseudo de
+l'époque : si vous y êtes, je réimporte votre rang, vos déblocages et vos stats sur le serveur.
+
+
+DÉSINSTALLER
+------------
+Supprimez dinput8.dll du dossier du jeu (et l'option de lancement sous Linux). Le jeu redevient comme avant.
+
+
+Battlefield et Bad Company sont des marques d'Electronic Arts. Ce projet n'est ni affilié à EA ni approuvé par EA.

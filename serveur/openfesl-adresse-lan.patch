@@ -1,0 +1,45 @@
+diff --git a/src/openfesl/server/settings.py b/src/openfesl/server/settings.py
+index 6f1e007..cc74a34 100644
+--- a/src/openfesl/server/settings.py
++++ b/src/openfesl/server/settings.py
+@@ -1,5 +1,5 @@
+ from enum import StrEnum
+-from ipaddress import ip_address
++from ipaddress import IPv4Address, ip_address
+ from pathlib import Path
+ from typing import Annotated
+ 
+@@ -81,6 +81,10 @@ class Settings(BaseSettings):
+         files_path: The folder where the server keeps the files it serves besides its own,
+             such as the icons and hero models of the games' imported catalogues; without one
+             it keeps none.
++        lan_public_ipv4: The public IPv4 address of the network the server runs in; clients
++            seen from a private or loopback address (a dedicated server or a player on the
++            same LAN, or reaching it through the router's NAT loopback) are given this one, so
++            that players outside are never handed a LAN address. Unset keeps what is seen.
+     """
+ 
+     database_url: str
+@@ -109,6 +113,7 @@ class Settings(BaseSettings):
+     turnstile_secret_key: SecretStr | None = None
+     sign_in_services: list[SignInService] = []
+     files_path: Path | None = None
++    lan_public_ipv4: IPv4Address | None = None
+ 
+     @field_validator("database_url")
+     @classmethod
+@@ -148,6 +153,13 @@ class Settings(BaseSettings):
+         if self.behind_trusted_proxy and self.client_ip_header:
+             host = connection.headers.get(self.client_ip_header, host)
+         try:
+-            return ip_address(host.strip()) if host else None
++            address = ip_address(host.strip()) if host else None
+         except ValueError:
+             return None
++        if (
++            address is not None
++            and self.lan_public_ipv4 is not None
++            and (address.is_private or address.is_loopback or address.is_link_local)
++        ):
++            return self.lan_public_ipv4
++        return address
