@@ -53,12 +53,6 @@ Linux et Steam Deck (Proton) :
   - Dans la liste des serveurs : « Chez Tobilianok » (cartes de BC2) et « Chez Tobilianok - Vietnam ».
 
 
-VOS STATS D'AVANT LA FERMETURE
-------------------------------
-Le site bfbcs.rip a archivé les stats des joueurs PC jusqu'à la fermeture. Donnez-moi votre pseudo de
-l'époque : si vous y êtes, je réimporte votre rang, vos déblocages et vos stats sur le serveur.
-
-
 DÉSINSTALLER
 ------------
 Supprimez dinput8.dll du dossier du jeu (et l'option de lancement sous Linux). Le jeu redevient comme avant.
